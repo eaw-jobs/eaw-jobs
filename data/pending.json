@@ -1,7 +1,22 @@
 {
- "built": "2026-12-21T13:13:57+02:00",
- "posts": [],
- "run": "https://github.com/eaw-jobs/eaw-jobs/actions/runs/50787828472",
+ "built": "2026-12-21T13:18:54+02:00",
+ "posts": [
+  {
+   "caption_chars": {
+    "facebook": 1044,
+    "instagram": 1078,
+    "linkedin": 1100
+   },
+   "closing_date": "2027-01-16",
+   "image_jpg": "docs/b/JHB000416.jpg",
+   "image_png": "data/posts/JHB000416/brochure.png",
+   "image_url": "https://eaw-jobs.github.io/eaw-jobs/b/JHB000416.jpg",
+   "ref": "JHB000416",
+   "sector": "Insurance",
+   "title": "Personal Lines Sales Consultant"
+  }
+ ],
+ "run": "https://github.com/eaw-jobs/eaw-jobs/actions/runs/50788879568",
  "skipped": [],
  "week": "2026-W52"
 }
