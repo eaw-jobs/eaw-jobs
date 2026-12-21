@@ -1,0 +1,60 @@
+[
+ {
+  "ref": "JHB000387",
+  "title": "Sales Consultant x2",
+  "sector": "Insurance",
+  "location": "Gauteng, JHB - Central",
+  "jobtype": "Fixed term contract",
+  "salary": "R 10000 Monthly Basic Plus Commission",
+  "flag": "",
+  "requirements": [
+   "RE5 Certification and FAIS qualification",
+   "Minimum 2 years short-term insurance sales experience",
+   "Strong sales and customer service skills",
+   "Clear ITC and criminal record"
+  ],
+  "closing": "Applications close 30 September 2026",
+  "hook": "Short-term insurance sales professionals \u2014 this one is for you.",
+  "body": "One of South Africa's leading banks is looking for skilled Short-Term Insurance Consultants to join their team. You'll sell short-term products to a warm client base, handle objections with confidence, and build the kind of relationships that turn into repeat business.",
+  "closing_line": "A chance to grow your career inside a top financial institution while doing work that actually moves the needle."
+ },
+ {
+  "ref": "JHB000386",
+  "title": "Medical Insurance Sales Consultant",
+  "sector": "Healthcare",
+  "location": "Gauteng, JHB - Northern Suburbs",
+  "jobtype": "Fixed term contract",
+  "salary": "R 6500 - R 7000 Monthly Basic Plus Commission (Cellphone and Data allowance)",
+  "flag": "Hybrid",
+  "requirements": [
+   "12 months sales experience in the insurance industry",
+   "RE or FAIS (150 credits) - DOFA rules apply",
+   "Grade 12 / Matric or equivalent qualification",
+   "Knowledge of gap cover, medical aid and medical insurance"
+  ],
+  "closing": "Applications close 30 September 2026",
+  "hook": "Experienced sales advisors \u2014 a hybrid role with real earning potential.",
+  "body": "We're building a hand-picked team selling gap cover, medical aid and medical insurance. The package carries a strong commission structure, a hybrid working option, group medical insurance that is fully subsidised, and cell phone and data allowances so the tools of the job aren't coming out of your pocket.",
+  "closing_line": "Suited to someone self-managed, target-driven and calm when the pressure comes on."
+ },
+ {
+  "ref": "JHB000371",
+  "title": "Transactional Bankers (External Sales Banking)",
+  "sector": "Financial Services",
+  "location": "Gauteng, JHB - Central",
+  "jobtype": "Permanent",
+  "salary": "R 6500 Monthly Basic Plus Commission (increases to R 8500 after 3 months)",
+  "flag": "Pipeline",
+  "requirements": [
+   "Minimum 2 years face-to-face sales experience in banking or insurance",
+   "Completed NQF Level 5 in Banking or Wealth Management, or an FSCA-recognised degree",
+   "Experience providing advice for Category 1.22 is essential",
+   "Accreditation for Categories 1.17, 1.18 and 1.22 advantageous"
+  ],
+  "closing": "Pipeline vacancy \u00b7 applications reviewed as roles open",
+  "note": "This is a pipeline vacancy. Applications are reviewed on receipt and suitable candidates may be contacted as relevant opportunities open up.",
+  "hook": "Field-based sales consultants, this one is for you.",
+  "body": "Our client, a major name in financial services, is growing their external sales network and looking for Transactional Bankers to join it. This is field-based rather than branch-based \u2014 you'll be out meeting clients face to face, opening new accounts, driving deposits, and cross-selling products including loans, funeral cover and credit life insurance.",
+  "closing_line": "Ideal for someone who would rather be out with clients than behind a counter."
+ }
+]
