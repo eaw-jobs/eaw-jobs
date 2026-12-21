@@ -58,7 +58,9 @@ def scan(fetch, today=None):
     first_run = not seen
     ledger = store.load(config.LEDGER, {})
     queued = {q["ref"] for q in store.load(config.QUEUE, [])}
-    inbox = {j["ref"] for j in source.load()[0]}
+    complete, incomplete = source.load()
+    inbox = {j["ref"] for j in complete}
+    retry = {j["ref"] for j in incomplete if j.get("source") == "jobs board scan"}
 
     refs = pp_parse.list_refs(fetch(pp_parse.BOARD))
     report = {"on_board": refs, "new": [], "old": [], "incomplete": [], "errors": [], "first_run": first_run}
@@ -69,7 +71,7 @@ def scan(fetch, today=None):
 
     cutoff = today - dt.timedelta(days=LOOKBACK_DAYS)
     for ref in refs:
-        if ref in seen or ref in ledger or ref in queued or ref in inbox:
+        if (ref in seen or ref in ledger or ref in queued or ref in inbox) and ref not in retry:
             seen.setdefault(ref, {"first_seen": today.isoformat()})
             continue
         try:
