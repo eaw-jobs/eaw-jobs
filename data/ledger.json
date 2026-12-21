@@ -2,8 +2,15 @@
  "JHB000416": {
   "approved_at": "2026-12-21T13:25:03+02:00",
   "approved_by": "eaw-jobs",
-  "posts": {},
-  "status": "queued",
+  "posted_at": "2026-12-21T13:48:26+02:00",
+  "posts": {
+   "facebook": {
+    "at": "2026-12-21T13:48:26+02:00",
+    "id": "1383289888190403_122136310413477936",
+    "url": "https://www.facebook.com/1383289888190403_122136310413477936"
+   }
+  },
+  "status": "posted",
   "title": "Personal Lines Sales Consultant",
   "week": "2026-W52"
  }
