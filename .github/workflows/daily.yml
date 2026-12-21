@@ -1,0 +1,45 @@
+name: Daily · post approved jobs
+
+on:
+  schedule:
+    - cron: "7 8 * * 1-5"        # weekdays 10:07 SAST
+    - cron: "7 12 * * 1-5"       # weekdays 14:07 SAST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests
+      - name: Post the next approved job
+        env:
+          LIVE: ${{ vars.LIVE }}
+          PLATFORMS: ${{ vars.PLATFORMS }}
+          POSTS_PER_RUN: ${{ vars.POSTS_PER_RUN }}
+          PAGES_URL: ${{ vars.PAGES_URL }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          LINKEDIN_ORG_ID: ${{ secrets.LINKEDIN_ORG_ID }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+          LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}
+        run: python post.py
+      - name: Save to repo
+        if: always()
+        run: bash scripts/commit.sh "Posted $(date -u +%F\ %H:%M)"

@@ -1,0 +1,93 @@
+name: Weekly · scan jobs board and build posts for approval
+
+on:
+  schedule:
+    - cron: "3 8 * * 3"          # Wednesday 10:03 SAST (GitHub cron is UTC)
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Vacancy refs to leave out this week, comma-separated"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Build brochures and captions
+    runs-on: ubuntu-latest
+    outputs:
+      count: ${{ steps.build.outputs.count }}
+      week: ${{ steps.build.outputs.week }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Scan the jobs board for new vacancies
+        env:
+          LOOKBACK_DAYS: ${{ vars.LOOKBACK_DAYS }}
+        run: python scan.py
+      - id: build
+        name: Build this week's posts
+        env:
+          SKIP: ${{ inputs.skip }}
+          PAGES_URL: ${{ vars.PAGES_URL }}
+          MAX_PER_WEEK: ${{ vars.MAX_PER_WEEK }}
+          MIN_DAYS_LEFT: ${{ vars.MIN_DAYS_LEFT }}
+          LINKEDIN_TOKEN_EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
+          LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: python prepare.py --skip "$SKIP"
+      - name: Save to repo
+        run: bash scripts/commit.sh "Review ${{ steps.build.outputs.week }}"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  pages:
+    name: Publish review page and images
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  approve:
+    name: Approve this week's posts
+    needs: prepare
+    if: needs.prepare.outputs.count != '0'
+    runs-on: ubuntu-latest
+    environment:
+      name: eaw-approval          # required reviewers = the two EAW approvers
+      url: ${{ vars.PAGES_URL && format('{0}/review/{1}/', vars.PAGES_URL, needs.prepare.outputs.week) || '' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Record who approved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          who=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/approvals" \
+                --jq '[.[] | select(.state=="approved") | .user.login] | unique | join(", ")' || true)
+          echo "APPROVED_BY=${who:-unknown}" >> "$GITHUB_ENV"
+      - run: python approve.py
+      - name: Save to repo
+        run: bash scripts/commit.sh "Approved ${{ needs.prepare.outputs.week }} (${{ env.APPROVED_BY }})"
